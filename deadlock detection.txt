@@ -1,0 +1,99 @@
+#include <stdio.h>
+#include <stdbool.h>
+
+#define P 4  // Number of processes
+
+// Wait-for graph adjacency matrix
+// graph[i][j] = 1 means process i is waiting for process j
+int graph[P][P];
+
+// Visited array for DFS
+bool visited[P];
+
+// Recursion stack for cycle detection
+bool recStack[P];
+
+// Initialize graph with zeros
+void initGraph() {
+    for (int i = 0; i < P; i++)
+        for (int j = 0; j < P; j++)
+            graph[i][j] = 0;
+}
+
+// DFS to detect cycle in wait-for graph
+bool dfs(int v) {
+    if (!visited[v]) {
+        visited[v] = true;
+        recStack[v] = true;
+
+        for (int i = 0; i < P; i++) {
+            if (graph[v][i]) {
+                if (!visited[i] && dfs(i))
+                    return true;
+                else if (recStack[i])
+                    return true;
+            }
+        }
+    }
+    recStack[v] = false;
+    return false;
+}
+
+// Detect deadlock by looking for cycles in wait-for graph
+bool detectDeadlock() {
+    for (int i = 0; i < P; i++) {
+        visited[i] = false;
+        recStack[i] = false;
+    }
+
+    for (int i = 0; i < P; i++) {
+        if (dfs(i))
+            return true;
+    }
+    return false;
+}
+
+int main() {
+    initGraph();
+
+    /*
+    Simulate wait-for graph edges:
+    P0 waiting for P1
+    P1 waiting for P2
+    P2 waiting for P3
+    P3 waiting for P1  <-- cycle here (deadlock)
+    */
+
+    graph[0][1] = 1;
+    graph[1][2] = 1;
+    graph[2][3] = 1;
+    graph[3][1] = 1;
+
+    if (detectDeadlock())
+        printf("Deadlock detected in the system!\n");
+    else
+        printf("No deadlock detected.\n");
+
+    return 0;
+}
+
+
+---
+
+Explanation:
+
+The wait-for graph models which processes are waiting for others.
+
+A cycle in this graph indicates deadlock.
+
+The code runs a DFS to detect cycles.
+
+Here, processes P1, P2, and P3 form a cycle, so deadlock is detected.
+
+
+
+---
+
+Sample Output:
+
+Deadlock detected in the system!

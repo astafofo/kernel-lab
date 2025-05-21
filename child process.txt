@@ -1,0 +1,49 @@
+Program: Forking Child to Handle Requests
+
+#include <stdio.h>
+#include <stdlib.h>
+#include <unistd.h>
+#include <sys/wait.h>
+
+int main() {
+    int request = 1;  // Simulating request IDs
+
+    while (request <= 5) {  // Simulate 5 requests for demo
+        pid_t pid = fork();
+
+        if (pid < 0) {
+            perror("Fork failed");
+            exit(1);
+        } else if (pid == 0) {
+            // Child process
+            printf("Child: Handling request %d (PID: %d)\n", request, getpid());
+            sleep(2);  // Simulate request handling time
+            printf("Child: Finished handling request %d\n", request);
+            exit(0);  // Exit after handling
+        } else {
+            // Parent process
+            printf("Parent: Accepted request %d (PID: %d)\n", request, getpid());
+            // Optional: wait for child to finish before accepting next (comment this for full concurrency)
+            wait(NULL);  
+        }
+
+        request++;
+    }
+
+    printf("Parent: All requests processed.\n");
+    return 0;
+}
+
+
+---
+
+Sample Output:
+
+Parent: Accepted request 1 (PID: 12345)
+Child: Handling request 1 (PID: 12346)
+Child: Finished handling request 1
+Parent: Accepted request 2 (PID: 12345)
+Child: Handling request 2 (PID: 12347)
+Child: Finished handling request 2
+...
+Parent: All requests processed.

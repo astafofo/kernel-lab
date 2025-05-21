@@ -1,0 +1,108 @@
+Program: Paging with FIFO Page Replacement (C)
+
+#include <stdio.h>
+
+#define MAX_FRAMES 10
+#define MAX_PAGES 50
+
+int main() {
+    int frames[MAX_FRAMES];
+    int pages[MAX_PAGES];
+    int nFrames, nPages;
+    int i, j, pointer = 0, pageFaults = 0;
+
+    printf("Enter number of memory frames: ");
+    scanf("%d", &nFrames);
+
+    printf("Enter number of pages in reference string: ");
+    scanf("%d", &nPages);
+
+    printf("Enter the page reference string:\n");
+    for (i = 0; i < nPages; i++) {
+        scanf("%d", &pages[i]);
+    }
+
+    // Initialize all frames as empty (-1)
+    for (i = 0; i < nFrames; i++)
+        frames[i] = -1;
+
+    printf("\nSimulating FIFO Page Replacement:\n");
+    printf("Page Ref\tFrames\n");
+
+    for (i = 0; i < nPages; i++) {
+        int currentPage = pages[i];
+        int found = 0;
+
+        // Check if page already in frames
+        for (j = 0; j < nFrames; j++) {
+            if (frames[j] == currentPage) {
+                found = 1;
+                break;
+            }
+        }
+
+        if (!found) {
+            // Page fault occurs: replace the oldest page using FIFO
+            frames[pointer] = currentPage;
+            pointer = (pointer + 1) % nFrames;  // Circular queue
+            pageFaults++;
+        }
+
+        // Print current frame status
+        printf("%d\t\t", currentPage);
+        for (j = 0; j < nFrames; j++) {
+            if (frames[j] == -1)
+                printf("- ");
+            else
+                printf("%d ", frames[j]);
+        }
+        printf("\n");
+    }
+
+    printf("\nTotal Page Faults: %d\n", pageFaults);
+
+    return 0;
+}
+
+
+---
+
+How It Works:
+
+Frames are initialized empty.
+
+For each page reference:
+
+Check if it’s already loaded.
+
+If not, replace the oldest frame (FIFO order).
+
+
+Keep a pointer that moves circularly to the next frame to replace.
+
+Print frames and page faults as simulation progresses.
+
+
+
+---
+
+Sample Run:
+
+Enter number of memory frames: 3
+Enter number of pages in reference string: 9
+Enter the page reference string:
+7 0 1 2 0 3 0 4 2
+
+Simulating FIFO Page Replacement:
+Page Ref	Frames
+7		7 - - 
+0		7 0 - 
+1		7 0 1 
+2		2 0 1 
+0		2 0 1 
+3		2 3 1 
+0		0 3 1 
+4		0 3 4 
+2		2 3 4 
+
+Total Page Faults: 7

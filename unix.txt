@@ -1,0 +1,208 @@
+
+
+---
+
+1. pwd – Print Working Directory
+
+Program:
+
+pwd
+
+Output:
+
+/home/user/Documents
+
+
+---
+
+2. cd – Change Directory
+
+Program:
+
+cd /home/user/Desktop
+pwd
+
+Output:
+
+/home/user/Desktop
+
+
+---
+
+3. mkdir – Make Directory
+
+Program:
+
+mkdir myfolder
+ls
+
+Output:
+
+myfolder
+
+
+---
+
+4. rmdir – Remove Empty Directory
+
+Program:
+
+rmdir myfolder
+ls
+
+Output:
+
+<no output if no files exist>
+
+
+---
+
+5. ls – List Directory Contents
+
+Program:
+
+ls
+
+Output:
+
+file1.txt  file2.txt  folder1
+
+
+---
+
+6. rm – Remove File or Directory
+
+Program:
+
+rm file1.txt
+ls
+
+Output:
+
+file2.txt  folder1
+
+
+---
+
+7. cp – Copy Files
+
+Program:
+
+cp file2.txt copy.txt
+ls
+
+Output:
+
+file2.txt  folder1  copy.txt
+
+
+---
+
+8. mv – Move or Rename Files
+
+Program:
+
+mv copy.txt renamed.txt
+ls
+
+Output:
+
+file2.txt  folder1  renamed.txt
+
+
+---
+
+9. touch – Create New File
+
+Program:
+
+touch newfile.txt
+ls
+
+Output:
+
+file2.txt  folder1  renamed.txt  newfile.txt
+
+
+---
+
+10. cat – Display File Content
+
+Program:
+
+cat file2.txt
+
+Output:
+
+Hello, this is file2.
+
+
+---
+
+11. head – Show First 10 Lines of File
+
+Program:
+
+head file2.txt
+
+Output:
+
+Hello, this is file2.
+
+
+---
+
+12. tail – Show Last 10 Lines of File
+
+Program:
+
+tail file2.txt
+
+Output:
+
+Hello, this is file2.
+
+
+---
+
+13. grep – Search for Pattern
+
+Program:
+
+grep "Hello" file2.txt
+
+Output:
+
+Hello, this is file2.
+
+
+---
+
+14. date – Show Current Date and Time
+
+Program:
+
+date
+
+Output:
+
+Tue May 21 10:32:15 IST 2025
+
+
+---
+
+15. whoami – Show Current User
+
+Program:
+
+whoami
+
+Output:
+
+user
+
+
+---
+
+Let me know if you'd like this in a formatted PDF or printable format.
+
